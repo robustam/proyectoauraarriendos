@@ -12,7 +12,7 @@
    o argumento de Docker). Por defecto: http://localhost:8080/api/v1.
 
    Se exporta como OBJETO (api) para que las pruebas puedan reemplazar sus
-   métodos con espías: spyOn(api, "post").and.returnValue(Promise.resolve(...)). */
+      métodos con espías: vi.spyOn(api, "post").mockResolvedValue(...). */
 
 const BASE_URL = (import.meta.env && import.meta.env.VITE_API_URL) || "http://localhost:8080/api/v1";
 
