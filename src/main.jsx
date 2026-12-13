@@ -16,7 +16,8 @@ restaurarSesion();
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <BrowserRouter>
+    {/* Opciones de React Router v7 activadas desde ya: quitan las advertencias de la consola. */}
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <ToastProvider>
         <App />
       </ToastProvider>
