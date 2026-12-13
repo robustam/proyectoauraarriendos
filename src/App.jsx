@@ -1,5 +1,7 @@
 import { useEffect } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import * as store from "./services/store";
+import { useSession } from "./hooks/useStore";
 import PublicLayout from "./components/PublicLayout";
 import AdminLayout, { RequireAdmin } from "./components/AdminLayout";
 
@@ -53,6 +55,13 @@ function ScrollToTop() {
    Propiedades y Órdenes (listado y detalle). */
 const soloAdmin = (el) => <RequireAdmin>{el}</RequireAdmin>;
 
+/* Publicar y pagar son acciones de clientes: el Vendedor vuelve al inicio. */
+function SinVendedor({ children }) {
+  const sesion = useSession();
+  return store.esVendedor(sesion) ? <Navigate to="/" replace /> : children;
+}
+const sinVendedor = (el) => <SinVendedor>{el}</SinVendedor>;
+
 export default function App() {
   return (
     <>
@@ -71,9 +80,9 @@ export default function App() {
           <Route path="contacto" element={<Contacto />} />
           <Route path="login" element={<Login />} />
           <Route path="registro" element={<Registro />} />
-          <Route path="publicar" element={<Publicar />} />
+          <Route path="publicar" element={sinVendedor(<Publicar />)} />
           <Route path="solicitudes" element={<Solicitudes />} />
-          <Route path="checkout" element={<Checkout />} />
+          <Route path="checkout" element={sinVendedor(<Checkout />)} />
           <Route path="compra/exito/:id" element={<CompraResultado />} />
           <Route path="compra/error/:id" element={<CompraResultado />} />
           <Route path="*" element={<NotFound />} />
