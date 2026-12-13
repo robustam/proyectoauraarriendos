@@ -7,8 +7,9 @@ Validar que los componentes y la lógica del frontend en React funcionan como se
 esas pruebas.
 
 > **Cambio respecto de la EP2:** las pruebas se ejecutaban con Jasmine y Karma. Como Karma está
-> descontinuado, el profesor pidió usar **Vitest**. Las 118 pruebas se migraron sin cambiar lo que
-> verifican: solo cambió la herramienta y la forma de crear los espías (mocks).
+> descontinuado, el profesor pidió usar **Vitest**. Las 118 pruebas originales se migraron sin cambiar
+> lo que verifican: solo cambió la herramienta y la forma de crear los espías (mocks). En la EP3 se
+> agregó una prueba más (119 en total) para verificar que el Vendedor no puede publicar arriendos.
 
 ## 2. Entorno de pruebas
 
@@ -56,7 +57,7 @@ Se siguen las categorías propuestas en la pauta:
 Cada prueba es independiente: `beforeEach` reinicia los datos de ejemplo y los espías de la API
 (`datosDeEjemplo()`), y `afterEach` desmonta lo dibujado (`limpiarPantalla()`).
 
-## 4. Inventario de pruebas (21 archivos, 118 pruebas)
+## 4. Inventario de pruebas (21 archivos, 119 pruebas)
 
 | # | Archivo | Qué cubre | Tipo | Pruebas |
 |---|---|---|---|---|
@@ -72,7 +73,7 @@ Cada prueba es independiente: `beforeEach` reinicia los datos de ejemplo y los e
 | 10 | `useForm.spec.jsx` | El estado cambia al escribir, validación en vivo, validación total al enviar | Estado | 3 |
 | 11 | `Contacto.spec.jsx` | Contador de caracteres, errores al enviar vacío, dominio inválido, envío correcto guarda en el Inbox | Estado, condicional, eventos | 4 |
 | 12 | `Login.spec.jsx` | Aviso condicional, clave incorrecta (401 del backend), validación de formato, admin y vendedor → panel con tokens guardados, cliente → `?next=` | Condicional, eventos, navegación + **mock** de la API | 6 |
-| 13 | `Header.spec.jsx` | Botones según sesión, botón Panel solo para personal, contador reactivo, menú desplegable y menú móvil | Condicional, estado, eventos | 6 |
+| 13 | `Header.spec.jsx` | Botones según sesión, Panel solo para personal, enlace Publicar arriendo oculto para el Vendedor, contador reactivo, menú desplegable y menú móvil | Condicional, estado, eventos | 7 |
 | 14 | `Checkout.spec.jsx` | Redirección sin sesión, autocompletado, pago aprobado (envía solo los ids, no el total), pago rechazado, error del backend, tarjeta inválida no llega al backend | Flujo completo + **mock** de `POST /boletas` | 6 |
 | 15 | `AdminLayout.spec.jsx` | Sin sesión / cliente → login, **Vendedor solo ve Propiedades y Órdenes**, admin ve todo e Inbox, `RequireAdmin` devuelve al Vendedor, cerrar sesión borra tokens | Condicional por rol, rutas protegidas | 6 |
 | 16 | `AdminPropiedades.spec.jsx` | Admin aprueba (PATCH), mensaje si el backend rechaza, Vendedor ve el listado sin botones de modificar | Condicional por rol + **mock** de la API | 3 |
@@ -81,7 +82,7 @@ Cada prueba es independiente: `beforeEach` reinicia los datos de ejemplo y los e
 | 19 | `Categorias.spec.jsx` | Listado con conteo, Eliminar deshabilitado si está en uso, eliminar con modal (DELETE), mensaje 409, nombre obligatorio y único, crear (POST), editar (PUT), id inexistente redirige | CRUD + **mock** de la API | 8 |
 | 20 | `Reportes.spec.jsx` | `ingresosPorMes` (solo pagadas, cruce de año), indicadores (ingresos, tasa de aprobación) y caso sin órdenes | Lógica pura, renderizado | 4 |
 | 21 | `Visitas.spec.jsx` | Mensaje vacío, pestañas que filtran, marcar visita realizada, confirmar entrega marca la propiedad arrendada (PATCH), eliminar con modal | Estado, eventos, regla de negocio | 5 |
-| | | | **Total** | **118** |
+| | | | **Total** | **119** |
 
 ## 5. Uso de mocks
 
@@ -95,7 +96,7 @@ Cada prueba es independiente: `beforeEach` reinicia los datos de ejemplo y los e
 ## 6. Resultados
 
 ### 6.1 Ejecución
-`npm test` (Vitest 2.1 con jsdom, Node.js 22): **21 archivos, 118 de 118 pruebas aprobadas, 0 fallidas**,
+`npm test` (Vitest 2.1 con jsdom, Node.js 22): **21 archivos, 119 de 119 pruebas aprobadas, 0 fallidas**,
 en unos 12 segundos.
 
 ### 6.2 Prueba de efectividad (mutaciones)
@@ -107,17 +108,17 @@ Para comprobar que las pruebas detectan errores reales, se introdujeron fallas a
 | `api.js` deja de enviar el header `Authorization` con el token | 2 |
 | El menú del panel muestra todas las opciones también al Vendedor | 1 |
 
-Al restaurar el código, las 118 pruebas volvieron a pasar.
+Al restaurar el código, las 118 pruebas que existían en ese momento volvieron a pasar.
 
 ### 6.3 Cobertura de código
 Resultado de `npm test` con cobertura V8 (`@vitest/coverage-v8`):
 
 | Métrica | Qué mide | Resultado |
 |---|---|---|
-| Statements (sentencias) | Instrucciones ejecutadas al menos una vez | **93,62 %** (2466 de 2634) |
-| Branches (ramas if/else) | Caminos de las condiciones recorridos | **83,84 %** (711 de 848) |
+| Statements (sentencias) | Instrucciones ejecutadas al menos una vez | **93,62 %** (2467 de 2635) |
+| Branches (ramas if/else) | Caminos de las condiciones recorridos | **83,90 %** (714 de 851) |
 | Functions (funciones) | Funciones llamadas al menos una vez | **80,59 %** (216 de 268) |
-| Lines (líneas) | Líneas ejecutadas | **93,62 %** (2466 de 2634) |
+| Lines (líneas) | Líneas ejecutadas | **93,62 %** (2467 de 2635) |
 
 **Nota sobre la comparación con la EP2:** Karma medía con Istanbul y Vitest mide con V8; cuentan las
 sentencias de forma distinta, por eso los porcentajes no se comparan uno a uno. Con Karma, las mismas
