@@ -36,6 +36,23 @@ export default function Nosotros() {
         </div>
       </section>
 
+      {/* Video embebido (HTML5 <video>): recorrido corto por la plataforma.
+          El archivo está en public/video; los subtítulos (.vtt) lo hacen accesible. */}
+      <section className="section container pb-0" aria-labelledby="titulo-video">
+        <Reveal className="section-head text-center mx-auto">
+          <p className="eyebrow">En 30 segundos</p>
+          <h2 id="titulo-video">Así funciona AuraArriendos</h2>
+        </Reveal>
+        <Reveal as="figure" className="about-video mx-auto mb-0">
+          <video controls preload="metadata" playsInline poster="/video/tour-auraarriendos-poster.jpg">
+            <source src="/video/tour-auraarriendos.webm" type="video/webm" />
+            <track kind="captions" src="/video/tour-auraarriendos.vtt" srcLang="es" label="Español" default />
+            Tu navegador no puede reproducir este video.
+          </video>
+          <figcaption className="text-mute small mt-2 text-center">Busca, revisa, guarda y reserva tu arriendo en cuatro pasos.</figcaption>
+        </Reveal>
+      </section>
+
       <section className="section container">
         <Reveal className="section-head text-center mx-auto">
           <p className="eyebrow">Lo que nos guía</p>
