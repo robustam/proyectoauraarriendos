@@ -46,6 +46,13 @@ describe("Header (barra de navegación)", () => {
     expect(hayTexto("Publicar arriendo")).toBe(true);                       // el cliente sí publica
   });
 
+  it("no muestra el botón Panel a un cliente", () => {
+    iniciarSesionComo("cliente@gmail.com");                                 // sesión de cliente
+    renderizar(<Header />);                                                 // dibujamos la barra
+    expect(hayTexto("Matías")).toBe(true);                                  // se ve su nombre
+    expect(Array.from(document.querySelectorAll("a")).some((a) => a.textContent === "Panel")).toBe(false); // no hay "Panel"
+  });
+
   it("actualiza el contador de solicitudes cuando cambian los datos", () => {
     renderizar(<Header />);                                                 // dibujamos la barra
     const contador = () => document.querySelector('[data-testid="contador-solicitudes"]').textContent; // lee el número
