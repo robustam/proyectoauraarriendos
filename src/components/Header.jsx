@@ -39,6 +39,8 @@ export default function Header() {
   useStoreVersion();
   const sesion = useSession();
   const navigate = useNavigate();
+  /* El Vendedor no publica arriendos: se oculta el enlace. */
+  const linksVisibles = store.esVendedor(sesion) ? LINKS.filter((l) => l.to !== "/publicar") : LINKS;
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -116,7 +118,7 @@ export default function Header() {
           <div className={"collapse navbar-collapse w-100 justify-content-center" + (menuOpen ? " show" : "")} id="menu-principal">
             <Buscador className="d-lg-none my-3" onBuscar={buscar} />
             <ul className="navbar-nav align-items-lg-center gap-lg-1 pt-lg-1">
-              {LINKS.slice(0, 2).map((l) => (
+              {linksVisibles.slice(0, 2).map((l) => (
                 <li className="nav-item" key={l.to}><NavLink className="nav-link" to={l.to} end={l.end}>{l.label}</NavLink></li>
               ))}
               <li className="nav-item dropdown" ref={catRef}>
@@ -134,7 +136,7 @@ export default function Header() {
                   ))}
                 </ul>
               </li>
-              {LINKS.slice(2).map((l) => (
+              {linksVisibles.slice(2).map((l) => (
                 <li className="nav-item" key={l.to}><NavLink className="nav-link" to={l.to} end={l.end}>{l.label}</NavLink></li>
               ))}
             </ul>
