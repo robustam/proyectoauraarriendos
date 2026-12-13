@@ -117,10 +117,10 @@ Resultado de `npm test` con cobertura V8 (`@vitest/coverage-v8`):
 
 | Métrica | Qué mide | Resultado |
 |---|---|---|
-| Statements (sentencias) | Instrucciones ejecutadas al menos una vez | **94,16 %** (2711 de 2879) |
+| Statements (sentencias) | Instrucciones ejecutadas al menos una vez | **93,78 %** (2537 de 2705) |
 | Branches (ramas if/else) | Caminos de las condiciones recorridos | **83,95 %** (717 de 854) |
 | Functions (funciones) | Funciones llamadas al menos una vez | **80,66 %** (217 de 269) |
-| Lines (líneas) | Líneas ejecutadas | **94,16 %** (2711 de 2879) |
+| Lines (líneas) | Líneas ejecutadas | **93,78 %** (2537 de 2705) |
 
 **Nota sobre la comparación con la EP2:** Karma medía con Istanbul y Vitest mide con V8; cuentan las
 sentencias de forma distinta, por eso los porcentajes no se comparan uno a uno. Con Karma, las mismas
