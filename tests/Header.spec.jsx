@@ -36,11 +36,14 @@ describe("Header (barra de navegación)", () => {
     expect(buscarBoton("Panel")).toBeTruthy();                              // el admin ve el acceso al panel
   });
 
-  it("no muestra el botón Panel a un cliente", () => {
+  it("no muestra el enlace Publicar arriendo al Vendedor, pero sí a un cliente", () => {
+    iniciarSesionComo("vendedor@gmail.com");                                // sesión de vendedor (solo lectura)
+    renderizar(<Header />);
+    expect(hayTexto("Publicar arriendo")).toBe(false);                      // el vendedor no publica
+    limpiarPantalla();
     iniciarSesionComo("cliente@gmail.com");                                 // sesión de cliente
-    renderizar(<Header />);                                                 // dibujamos la barra
-    expect(hayTexto("Matías")).toBe(true);                                  // se ve su nombre
-    expect(Array.from(document.querySelectorAll("a")).some((a) => a.textContent === "Panel")).toBe(false); // no hay "Panel"
+    renderizar(<Header />);
+    expect(hayTexto("Publicar arriendo")).toBe(true);                       // el cliente sí publica
   });
 
   it("actualiza el contador de solicitudes cuando cambian los datos", () => {
