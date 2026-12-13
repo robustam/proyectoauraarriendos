@@ -1,4 +1,4 @@
-# Documento de cobertura de testing — AuraArriendos (Evaluación Parcial 3)
+# Documento de cobertura de testing — AuraArriendos (Evaluación Final Transversal)
 
 ## 1. Objetivo
 
@@ -9,7 +9,8 @@ esas pruebas.
 > **Cambio respecto de la EP2:** las pruebas se ejecutaban con Jasmine y Karma. Como Karma está
 > descontinuado, el profesor pidió usar **Vitest**. Las 118 pruebas originales se migraron sin cambiar
 > lo que verifican: solo cambió la herramienta y la forma de crear los espías (mocks). En la EP3 se
-> agregó una prueba más (119 en total) para verificar que el Vendedor no puede publicar arriendos.
+> agregó una prueba más (119 en total) para verificar que el Vendedor no puede publicar arriendos. Para el
+> examen final se agregaron 2 pruebas de la página Nosotros (video embebido y equipo): **121 en total**.
 
 ## 2. Entorno de pruebas
 
@@ -57,7 +58,7 @@ Se siguen las categorías propuestas en la pauta:
 Cada prueba es independiente: `beforeEach` reinicia los datos de ejemplo y los espías de la API
 (`datosDeEjemplo()`), y `afterEach` desmonta lo dibujado (`limpiarPantalla()`).
 
-## 4. Inventario de pruebas (21 archivos, 119 pruebas)
+## 4. Inventario de pruebas (22 archivos, 121 pruebas)
 
 | # | Archivo | Qué cubre | Tipo | Pruebas |
 |---|---|---|---|---|
@@ -82,7 +83,8 @@ Cada prueba es independiente: `beforeEach` reinicia los datos de ejemplo y los e
 | 19 | `Categorias.spec.jsx` | Listado con conteo, Eliminar deshabilitado si está en uso, eliminar con modal (DELETE), mensaje 409, nombre obligatorio y único, crear (POST), editar (PUT), id inexistente redirige | CRUD + **mock** de la API | 8 |
 | 20 | `Reportes.spec.jsx` | `ingresosPorMes` (solo pagadas, cruce de año), indicadores (ingresos, tasa de aprobación) y caso sin órdenes | Lógica pura, renderizado | 4 |
 | 21 | `Visitas.spec.jsx` | Mensaje vacío, pestañas que filtran, marcar visita realizada, confirmar entrega marca la propiedad arrendada (PATCH), eliminar con modal | Estado, eventos, regla de negocio | 5 |
-| | | | **Total** | **119** |
+| 22 | `Nosotros.spec.jsx` | Video embebido con controles, póster y subtítulos en español; los tres integrantes del equipo | Renderizado | 2 |
+| | | | **Total** | **121** |
 
 ## 5. Uso de mocks
 
@@ -96,7 +98,7 @@ Cada prueba es independiente: `beforeEach` reinicia los datos de ejemplo y los e
 ## 6. Resultados
 
 ### 6.1 Ejecución
-`npm test` (Vitest 2.1 con jsdom, Node.js 22): **21 archivos, 119 de 119 pruebas aprobadas, 0 fallidas**,
+`npm test` (Vitest 2.1 con jsdom, Node.js 22): **22 archivos, 121 de 121 pruebas aprobadas, 0 fallidas**,
 en unos 12 segundos.
 
 ### 6.2 Prueba de efectividad (mutaciones)
@@ -115,10 +117,10 @@ Resultado de `npm test` con cobertura V8 (`@vitest/coverage-v8`):
 
 | Métrica | Qué mide | Resultado |
 |---|---|---|
-| Statements (sentencias) | Instrucciones ejecutadas al menos una vez | **93,62 %** (2467 de 2635) |
-| Branches (ramas if/else) | Caminos de las condiciones recorridos | **83,90 %** (714 de 851) |
-| Functions (funciones) | Funciones llamadas al menos una vez | **80,59 %** (216 de 268) |
-| Lines (líneas) | Líneas ejecutadas | **93,62 %** (2467 de 2635) |
+| Statements (sentencias) | Instrucciones ejecutadas al menos una vez | **94,16 %** (2711 de 2879) |
+| Branches (ramas if/else) | Caminos de las condiciones recorridos | **83,95 %** (717 de 854) |
+| Functions (funciones) | Funciones llamadas al menos una vez | **80,66 %** (217 de 269) |
+| Lines (líneas) | Líneas ejecutadas | **94,16 %** (2711 de 2879) |
 
 **Nota sobre la comparación con la EP2:** Karma medía con Istanbul y Vitest mide con V8; cuentan las
 sentencias de forma distinta, por eso los porcentajes no se comparan uno a uno. Con Karma, las mismas
@@ -138,7 +140,7 @@ nadie lo note.
   aparte con `SeguridadIntegrationTest` (JUnit).
 - **Los componentes reutilizables** (tarjeta, grilla, campo, botón, modal) se prueban aislados por props,
   así cada prueba verifica una sola responsabilidad.
-- **Sin pruebas propias** quedan las vistas mayormente informativas (Nosotros, Blog) y los formularios
+- **Sin pruebas propias** quedan algunas vistas informativas (Blog, Ofertas) y los formularios
   del panel de propiedades y usuarios. Su lógica de datos sí está cubierta por `store.spec.js`.
 - **Próximos pasos:** agregar pruebas de `PropiedadForm` y `UsuarioForm`, y subir gradualmente los
   umbrales de cobertura de `vite.config.js` a medida que aumenten las pruebas.
