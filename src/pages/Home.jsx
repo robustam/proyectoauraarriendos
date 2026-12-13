@@ -226,7 +226,7 @@ export default function Home() {
           <p className="eyebrow">¿Tienes una propiedad?</p>
           <h2>Publica tu arriendo y nuestro equipo lo revisa en menos de 48 horas.</h2>
           <p className="my-3">Sin comisiones ocultas. Tú fijas el precio, nosotros verificamos la publicación para dar confianza a quienes la vean.</p>
-          <Link to="/publicar" className="btn btn-accent">{!store.esVendedor(store.getSesion()) && <Link to="/publicar" className="btn btn-accent">Publicar mi propiedad</Link>}</Link>
+          {!store.esVendedor(store.getSesion()) && <Link to="/publicar" className="btn btn-accent">Publicar mi propiedad</Link>}
         </Reveal>
       </section>
     </>
