@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
 import { BRAND } from "../services/manifest";
+import * as store from "../services/store";
+import { useSession } from "../hooks/useStore";
 
 export default function Footer() {
+  const sesion = useSession();
   return (
     <footer className="site-footer pt-5 pb-4">
       <div className="container">
@@ -25,7 +28,7 @@ export default function Footer() {
               <li><Link to="/login">Iniciar sesión</Link></li>
               <li><Link to="/registro">Registrarse</Link></li>
               <li><Link to="/solicitudes">Mis solicitudes</Link></li>
-              <li><Link to="/publicar">Publicar arriendo</Link></li>
+              {!store.esVendedor(sesion) && <li><Link to="/publicar">Publicar arriendo</Link></li>}
             </ul>
           </div>
           <div className="col-12 col-md-4 col-lg-4">
